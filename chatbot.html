@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>LudoMathématique - Chatbot</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+             body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    /* CORRECTION ICI : On utilise url() et on n'oublie pas le ; */
+    background-image: url('image.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+        .chat-header {
+            background: #4285F4;
+            color: white;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .btn-retour { color: white; text-decoration: none; font-size: 1.5rem; }
+
+        #chat-window {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .msg-wrapper {
+            display: flex;
+            align-items: flex-end; 
+            gap: 6px;
+            max-width: 85%;
+        }
+
+        .msg-bot { align-self: flex-start; }
+        .msg-user { align-self: flex-end; flex-direction: row-reverse; }
+
+        .avatar {
+            width: 22px; 
+            height: 22px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+        .bot-avatar { background: #4285F4; color: white; }
+        .user-avatar { background: #34a853; color: white; }
+
+        .message {
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .bot .message { background: white; color: #3c4043; border-bottom-left-radius: 4px; }
+        .user .message { background: #4285F4; color: white; border-bottom-right-radius: 4px; }
+
+        /* --- MODIFICATION DES BOUTONS DE QUESTIONS --- */
+        .suggestions {
+            display: flex;
+            flex-direction: row;
+            overflow-x: auto; /* Permet de glisser si besoin */
+            gap: 12px;
+            padding: 15px;
+            scrollbar-width: none; 
+        }
+        .suggestions::-webkit-scrollbar { display: none; }
+
+        .suggest-btn {
+            background: white;
+            border: 2px solid #4285F4;
+            color: #4285F4;
+            padding: 12px 20px; /* Plus d'espace interne */
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem; /* Texte plus gros */
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s;
+            flex-shrink: 0;
+            min-width: 250px; /* Longueur augmentée pour faire "moitié de l'image" */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .suggest-btn:hover {
+            background: #4285F4;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .input-area {
+            background: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .input-box {
+            flex-grow: 1;
+            padding: 12px 20px;
+            border: 1px solid #dadce0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .send-btn {
+            background: #4285F4;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-header">
+        <a href="index.html" class="btn-retour">‹</a>
+        <span>LudoMaths Bot</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="msg-wrapper msg-bot">
+            <div class="avatar bot-avatar">🤖</div>
+            <div class="bot"><div class="message">Bonjour ! Comment puis-je t'aider aujourd'hui ?</div></div>
+        </div>
+    </div>
+
+    <div class="suggestions">
+        <button class="suggest-btn" onclick="envoyerMsg('Je n’arrive pas à comprendre mon cours, que faire ?', 'Commence par relire le cours calmement, puis fais un exemple simple. Si ce n’est toujours pas clair, pose une question précise à ton professeur ou à un camarade.')">Je n'arrive pas à comprendre mon cours ?</button>
+        <button class="suggest-btn" onclick="envoyerMsg('Comment progresser en maths quand on fait beaucoup d’erreurs ?', 'Les erreurs sont normales. Analyse-les, comprends d’où elles viennent et refais des exercices similaires pour ne plus les refaire.')">Comment progresser malgré les erreurs ?</button>
+        <button class="suggest-btn" onclick="envoyerMsg('Comment réviser les maths avant un contrôle ?', 'Revois les formules importantes, fais des exercices types et entraîne-toi dans les conditions du contrôle.')">Comment réviser avant un contrôle ?</button>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="user-input" class="input-box" placeholder="Tape ton message...">
+        <button class="send-btn" onclick="envoyerMsgManuel()">➤</button>
+    </div>
+
+    <script>
+        function envoyerMsg(texteUtilisateur, reponseBot) {
+            const chatWin = document.getElementById('chat-window');
+            chatWin.innerHTML += `
+                <div class="msg-wrapper msg-user">
+                    <div class="avatar user-avatar">👤</div>
+                    <div class="user"><div class="message">${texteUtilisateur}</div></div>
+                </div>`;
+            chatWin.scrollTop = chatWin.scrollHeight;
+
+            setTimeout(() => {
+                chatWin.innerHTML += `
+                    <div class="msg-wrapper msg-bot">
+                        <div class="avatar bot-avatar">🤖</div>
+                        <div class="bot"><div class="message">${reponseBot}</div></div>
+                    </div>`;
+                chatWin.scrollTop = chatWin.scrollHeight;
+            }, 600);
+        }
+
+        function envoyerMsgManuel() {
+            const input = document.getElementById('user-input');
+            if(input.value.trim() !== "") {
+                envoyerMsg(input.value, "Je ne peux répondre qu'aux questions programmées !");
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>

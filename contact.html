@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>LudoMathématique - Contact</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+         body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    /* CORRECTION ICI : On utilise url() et on n'oublie pas le ; */
+    background-image: url('image.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+        header {
+            padding: 20px 40px;
+        }
+
+        .btn-retour {
+            text-decoration: none;
+            color: #4285F4;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .contact-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        h1 {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        /* Style des cadres de contact */
+        .contact-card {
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 30px; /* Bords bien arrondis */
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: fit-content;
+            min-width: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Style des icônes */
+        .icon {
+            font-size: 1.2rem;
+            color: #4285F4;
+        }
+
+        .contact-text {
+            color: #000000;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="btn-retour">← Retour</a>
+    </header>
+
+    <div class="contact-container">
+        <h1>Contactez-nous</h1>
+
+        <div class="contact-card">
+            <span class="icon">📞</span>
+            <a href="tel:+33678900133" class="contact-text">+33 6 78 90 01 33</a>
+        </div>
+
+        <div class="contact-card">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@ludothiques.com" class="contact-text">info@ludothiques.com</a>
+        </div>
+    </div>
+
+</body>
+</html>

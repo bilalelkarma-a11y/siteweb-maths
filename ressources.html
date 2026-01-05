@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>LudoMathématique - Ressources</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+            body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    /* CORRECTION ICI : On utilise url() et on n'oublie pas le ; */
+    background-image: url('image.jpg');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+        header {
+            padding: 20px 40px;
+        }
+
+        .btn-retour {
+            text-decoration: none;
+            color: #4285F4;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Zone principale ajustée */
+        .main-ressources {
+            flex-grow: 1;
+            display: flex;
+            justify-content: flex-start; /* Aligne à GAUCHE */
+            align-items: flex-start;    /* Aligne vers le HAUT */
+            padding-left: 5%;           /* Marge du bord gauche */
+            padding-top: 20px;          /* Petit espace par rapport au header */
+        }
+
+        /* Liste verticale des classes */
+        .liste-classes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;                  /* Espace plus petit entre les cadres */
+        }
+
+        .classe-item {
+            text-decoration: none;
+            color: #3c4043;
+            background-color: white;
+            padding: 10px 20px;         /* Cadres plus petits (padding réduit) */
+            border: 1px solid #dadce0;  /* Bordure plus fine */
+            border-radius: 10px;        /* Arrondi plus discret */
+            font-size: 1rem;            /* Taille de police normale */
+            font-weight: 500;
+            text-align: left;           /* Texte aligné à gauche dans le cadre */
+            width: 140px;               /* Largeur réduite */
+            transition: all 0.3s ease;
+        }
+
+        .classe-item:hover {
+            border-color: #4285F4;
+            color: #4285F4;
+            background-color: #f8f9fa;
+            transform: translateX(5px); /* Se décale légèrement vers la droite au survol */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="btn-retour">← Retour</a>
+    </header>
+
+    <main class="main-ressources">
+        <div class="liste-classes">
+            <a href="#" class="classe-item">Terminale</a>
+            <a href="#" class="classe-item">Première</a>
+            <a href="#" class="classe-item">Seconde</a>
+            <a href="#" class="classe-item">3ème</a>
+            <a href="#" class="classe-item">4ème</a>
+            <a href="#" class="classe-item">5ème</a>
+            <a href="#" class="classe-item">6ème</a>
+        </div>
+    </main>
+
+</body>
+</html>
